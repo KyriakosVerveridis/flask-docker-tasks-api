@@ -1,14 +1,18 @@
-class Task:
-    def __init__(self, id, title, done=False):
-        self.id = id
-        self.title = title
-        self.done = done
+from extensions import db
+
+class Task(db.Model):
+    __tablename__ = 'tasks'
+    
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(100), nullable=False)
+    description = db.Column(db.String(200))
+    completed = db.Column(db.Boolean, default=False)
 
     def to_dict(self):
-        return {"id": self.id, "title": self.title, "done": self.done}
-
-# temporary database"
-tasks_db = [
-    Task(1, "Build Docker API"),
-    Task(2, "Learn Flask Blueprints")
-]
+        # Helper to convert object to dictionary
+        return {
+            "id": self.id,
+            "title": self.title,
+            "description": self.description,
+            "completed": self.completed
+        }
